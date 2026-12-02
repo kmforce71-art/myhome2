@@ -1,0 +1,17 @@
+.library { min-height: 70vh; padding-block: 76px 90px; }
+.library-heading { max-width: 720px; margin-bottom: 64px; }
+.library-heading .eyebrow, .book-label { color: #986b59; font-weight: 700; font-size: 14px; }
+.library-heading h1 { font-size: clamp(38px, 5vw, 58px); margin: 10px 0 14px; }
+.library-heading > p:last-child { font-size: 17px; }
+.book-list { display: grid; gap: 24px; margin-top: 26px; }
+.book { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; max-width: 850px; gap: clamp(28px, 5vw, 64px); padding: 26px; align-items: center; background: #f9eadd; border-radius: 24px; }
+.book-cover { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 793/1123; border-radius: 8px; }
+.book-cover img { position: absolute; max-width: none; width: 200%; height: 100%; object-fit: fill; left: 0; top: 0; }
+.book-cover.rainbow-cover img { width: 100%; }
+.book-info h3 { font-size: clamp(23px, 3vw, 31px); margin: 10px 0 18px; }
+.book-info > p:not(.book-label) { max-width: 38ch; }
+.book-info .author { margin-top: 18px; font-size: 14px; }
+.read-book { display: inline-block; margin-top: 24px; padding: 10px 28px; background: #58301c; color: white; border-radius: 999px; text-decoration: none; font-weight: 700; }
+.read-book:hover { background: #805238; }
+.home-link { display: inline-block; margin-top: 42px; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 600px) { .library { padding-block: 48px 64px; } .library-heading { margin-bottom: 44px; } .book { grid-template-columns: 1fr; padding: 20px; gap: 24px; } .book-cover { max-width: 280px; margin: auto; } .book-info { padding: 0 4px 6px; } }
