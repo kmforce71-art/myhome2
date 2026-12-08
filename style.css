@@ -47,3 +47,13 @@
 /* 첫 화면 배경을 자연스럽게 연결하고 모바일 상단 로고를 숨깁니다. */
 @media (min-width:751px){.hero:after{background:linear-gradient(90deg,#e9cfb9 0%,#e9cfb9 27%,rgba(233,207,185,.92) 38%,rgba(233,207,185,0) 68%)}}
 @media (max-width:750px){.header .brand{display:none}}
+
+.portfolio-more{display:inline-block;margin-top:20px;padding:10px 24px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700}.portfolio-more:hover{background:var(--ink);color:#fff}
+
+/* 이야기 카드의 설명을 부드럽게 강조합니다. */
+.story-list article p{transition:color .25s ease,transform .25s ease}.story-list article h3{transition:color .25s ease}.story-list article:hover p,.story-list article:focus-within p,.story-list .story-link:hover p,.story-list .story-link:focus-visible p{color:#81513b;transform:translateY(-3px)}.story-list article:hover h3,.story-list article:focus-within h3,.story-list .story-link:hover h3,.story-list .story-link:focus-visible h3{color:#986b59}@media(prefers-reduced-motion:reduce){.story-list article p,.story-list article h3{transition:none}.story-list article:hover p,.story-list article:focus-within p,.story-list .story-link:hover p,.story-list .story-link:focus-visible p{transform:none}}
+
+/* 소개와 인사말을 같은 중심선에 정렬합니다. */
+.intro,.greeting{text-align:center}.greeting{padding-inline:clamp(12px,3vw,36px)}
+
+.heart-button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d5b3a0;border-radius:999px;background:#fffaf5;color:#78452f;padding:5px 13px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}.heart-icon{font-size:22px;line-height:1;color:#b95865}.heart-button[aria-pressed="true"] .heart-icon{color:#be4054}.heart-button:disabled{opacity:.58;cursor:wait}.heart-button:focus-visible{outline:3px solid #765284;outline-offset:3px}.heart-message{color:#80513f;font-size:14px;margin-top:10px}.video-info .heart-button{margin-top:12px}
