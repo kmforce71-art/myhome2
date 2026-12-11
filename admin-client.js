@@ -17,8 +17,8 @@ form.addEventListener('submit',async e=>{
  const button=$('#submit');button.disabled=true;const id=crypto.randomUUID();
  try {
   notice('작품 파일을 올리고 있습니다. 창을 닫지 말아 주세요.');
-  const a=await upload(`uploads/${id}/media`,file,{access:'public',handleUploadUrl:'/api/upload',multipart:file.size>80*1024*1024,onUploadProgress:p=>notice(`작품 파일 업로드 ${Math.round(p.percentage)}%`)});
-  let coverUrl='';if(cover){notice('대표 사진을 올리고 있습니다.');const b=await upload(`uploads/${id}/cover`,cover,{access:'public',handleUploadUrl:'/api/upload'});coverUrl=b.url}
+  const a=await upload(`uploads/${id}/media`,file,{access:'public',contentType:file.type,handleUploadUrl:'/api/upload',multipart:file.size>80*1024*1024,onUploadProgress:p=>notice(`작품 파일 업로드 ${Math.round(p.percentage)}%`)});
+  let coverUrl='';if(cover){notice('대표 사진을 올리고 있습니다.');const b=await upload(`uploads/${id}/cover`,cover,{access:'public',contentType:cover.type,handleUploadUrl:'/api/upload'});coverUrl=b.url}
   notice('작품 정보를 저장하고 있습니다.');const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category,title:$('#title').value,description:$('#description').value,mediaUrl:a.url,coverUrl})});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||'등록에 실패했습니다.');
   notice(`${labels[category]}에 작품을 등록했습니다.`);form.reset();
  } catch(err){notice(`등록하지 못했습니다. ${err.message||'잠시 후 다시 시도해 주세요.'}`)} finally {button.disabled=false}

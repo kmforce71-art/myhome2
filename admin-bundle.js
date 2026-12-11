@@ -6549,11 +6549,11 @@ ${newlined}
     const id = crypto.randomUUID();
     try {
       notice("\uC791\uD488 \uD30C\uC77C\uC744 \uC62C\uB9AC\uACE0 \uC788\uC2B5\uB2C8\uB2E4. \uCC3D\uC744 \uB2EB\uC9C0 \uB9D0\uC544 \uC8FC\uC138\uC694.");
-      const a = await upload(`uploads/${id}/media`, file, { access: "public", handleUploadUrl: "/api/upload", multipart: file.size > 80 * 1024 * 1024, onUploadProgress: (p) => notice(`\uC791\uD488 \uD30C\uC77C \uC5C5\uB85C\uB4DC ${Math.round(p.percentage)}%`) });
+      const a = await upload(`uploads/${id}/media`, file, { access: "public", contentType: file.type, handleUploadUrl: "/api/upload", multipart: file.size > 80 * 1024 * 1024, onUploadProgress: (p) => notice(`\uC791\uD488 \uD30C\uC77C \uC5C5\uB85C\uB4DC ${Math.round(p.percentage)}%`) });
       let coverUrl = "";
       if (cover) {
         notice("\uB300\uD45C \uC0AC\uC9C4\uC744 \uC62C\uB9AC\uACE0 \uC788\uC2B5\uB2C8\uB2E4.");
-        const b = await upload(`uploads/${id}/cover`, cover, { access: "public", handleUploadUrl: "/api/upload" });
+        const b = await upload(`uploads/${id}/cover`, cover, { access: "public", contentType: cover.type, handleUploadUrl: "/api/upload" });
         coverUrl = b.url;
       }
       notice("\uC791\uD488 \uC815\uBCF4\uB97C \uC800\uC7A5\uD558\uACE0 \uC788\uC2B5\uB2C8\uB2E4.");
