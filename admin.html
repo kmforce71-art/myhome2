@@ -1,4 +1,50 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작품 관리 | 개토맘ai스튜디오</title><style>
 :root{font-family:"Noto Sans KR",sans-serif;color:#3e1e0d;background:#f8f1e8}body{margin:0}header{background:#fff8f1;border-bottom:1px solid #e9d8cb;padding:18px 6vw}header strong{font-size:19px}main{max-width:820px;margin:48px auto;padding:0 22px}h1{font-size:30px;margin-bottom:8px}.lead{color:#77594b;line-height:1.7}.panel{margin-top:30px;background:#fffaf5;border:1px solid #e5d2c2;border-radius:16px;padding:26px}label{display:block;font-weight:700;margin:20px 0 8px}input,select,textarea{box-sizing:border-box;font:inherit;width:100%;padding:12px;border:1px solid #c9ad9d;border-radius:8px;background:white}input[type=file]{padding:10px}small{display:block;line-height:1.6;color:#765a4e;margin-top:7px}button{font:inherit;background:#6b3822;color:white;border:0;border-radius:999px;padding:12px 24px;margin-top:22px}button:disabled{opacity:.55}.note{border-left:3px solid #a46745;padding:10px 16px;background:#fff3e6;line-height:1.6} @media(max-width:600px){main{margin:28px auto}.panel{padding:19px}}
-</style></head><body><header><a href="/index.html" aria-label="개토맘ai스튜디오 홈으로" style="color:inherit;text-decoration:none"><strong>개토맘ai스튜디오</strong></a>　작품 관리</header><main><h1>새 작품 올리기</h1><p class="lead">작품을 올릴 페이지를 고르고 파일과 소개를 입력해 주세요.</p><p id="status" class="note" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p><a id="login" href="/api/login" hidden>GitHub 관리자 로그인</a><button id="logout" type="button" hidden>로그아웃</button><form id="work-form" class="panel" hidden><label for="category">어디에 올릴까요?</label><select id="category"><option value="story">창작 동화 (PDF)</option><option value="story-video">동화 영상</option><option value="gaeto-video">개토 영상</option><option value="ai">포트폴리오 · AI 개토</option><option value="real">포트폴리오 · 실사 사진</option><option value="video">포트폴리오 · 실사 동영상</option><option value="baby">포트폴리오 · 아기 개토</option></select><label for="title">작품 제목</label><input id="title" required maxlength="100" placeholder="예: 개토의 즐거운 하루"><label for="description">작품 소개</label><textarea id="description" maxlength="1000" rows="3" placeholder="작품에 대한 짧은 이야기를 적어 주세요."></textarea><label for="file">작품 파일</label><input id="file" type="file" required><small>동영상은 MP4 또는 WebM, 사진은 JPG·PNG·WebP, 동화는 PDF를 올려 주세요.</small><label for="cover">대표 사진 <span style="font-weight:400">(선택)</span></label><input id="cover" type="file" accept="image/*"><button id="submit" type="submit">작품 등록</button><small>작품을 등록하면 방문자에게 공개됩니다.</small></form></main><script src="admin-bundle.js" defer></script></body></html>
+.video-management-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.video-management-header h2{margin:0;font-size:22px}.video-management-header button{margin:0;background:#fffaf5;color:#6b3822;border:1px solid #b68f7a;padding:8px 15px;white-space:nowrap}.video-management-list{list-style:none;padding:0;margin:15px 0 0}.video-management-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #e5d2c2}.video-management-list li strong{overflow-wrap:anywhere}.video-management-list .delete-video{background:#a32626;margin:0;flex-shrink:0;padding:8px 18px;cursor:pointer}.video-management-list .delete-video:disabled{cursor:wait}
+</style></head><body><header><a href="/index.html" aria-label="개토맘ai스튜디오 홈으로" style="color:inherit;text-decoration:none"><strong>개토맘ai스튜디오</strong></a>　작품 관리</header><main><h1>새 작품 올리기</h1><p class="lead">작품을 올릴 페이지를 고르고 파일과 소개를 입력해 주세요.</p><p id="status" class="note" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p><a id="login" href="/api/login" hidden>GitHub 관리자 로그인</a><button id="logout" type="button" hidden>로그아웃</button><form id="work-form" class="panel" hidden><label for="category">어디에 올릴까요?</label><select id="category"><option value="story">창작 동화 (PDF)</option><option value="story-video">동화 영상</option><option value="gaeto-video">개토 영상</option><option value="ai">포트폴리오 · AI 개토</option><option value="real">포트폴리오 · 실사 사진</option><option value="video">포트폴리오 · 실사 동영상</option><option value="baby">포트폴리오 · 아기 개토</option></select><label for="title">작품 제목</label><input id="title" required maxlength="100" placeholder="예: 개토의 즐거운 하루"><label for="description">작품 소개</label><textarea id="description" maxlength="1000" rows="3" placeholder="작품에 대한 짧은 이야기를 적어 주세요."></textarea><label for="file">작품 파일</label><input id="file" type="file" required><small>동영상은 MP4 또는 WebM, 사진은 JPG·PNG·WebP, 동화는 PDF를 올려 주세요.</small><label for="cover">대표 사진 <span style="font-weight:400">(선택)</span></label><input id="cover" type="file" accept="image/*"><button id="submit" type="submit">작품 등록</button><small>작품을 등록하면 방문자에게 공개됩니다.</small></form><section id="video-management" class="panel" hidden aria-labelledby="video-management-heading"><div class="video-management-header"><h2 id="video-management-heading">등록한 영상 관리</h2><button id="video-management-refresh" type="button">새로고침</button></div><p class="lead">관리 화면에서 올린 영상만 표시됩니다. 삭제한 영상은 복구할 수 없습니다.</p><p id="video-management-status" role="status" aria-live="polite"></p><ul id="video-management-list" class="video-management-list"></ul></section></main><script src="admin-bundle.js" defer></script><script>(()=>{
+ const panel=document.getElementById('video-management'),form=document.getElementById('work-form'),list=document.getElementById('video-management-list'),notice=document.getElementById('video-management-status'),refresh=document.getElementById('video-management-refresh');
+ const categories={'story-video':'동화 영상','gaeto-video':'개토 영상',video:'포트폴리오 · 실사 동영상'};
+ let generation=0,busy=false;
+ async function load(){
+  const current=++generation;
+  panel.hidden=form.hidden;
+  if(form.hidden){list.replaceChildren();return;}
+  if(busy)return;
+  notice.textContent='등록한 영상을 불러오고 있습니다.';
+  list.replaceChildren();
+  try{
+   const response=await fetch('/api/works',{cache:'no-store'});
+   const data=await response.json();
+   if(!response.ok||!Array.isArray(data.works))throw Error(data.error||'목록을 불러오지 못했습니다.');
+   if(current!==generation||form.hidden)return;
+   const videos=data.works.filter(w=>Object.hasOwn(categories,w.category));
+   notice.textContent=videos.length?'삭제할 영상을 선택해 주세요.':'관리 화면에서 등록한 영상이 없습니다.';
+   for(const work of videos){
+    const item=document.createElement('li'),detail=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('small'),button=document.createElement('button');
+    title.textContent=work.title;category.textContent=categories[work.category];
+    detail.append(title,category);
+    button.type='button';button.className='delete-video';button.textContent='삭제';button.setAttribute('aria-label',work.title+' 삭제');
+    button.addEventListener('click',()=>remove(work,button));
+    item.append(detail,button);list.append(item);
+   }
+  }catch(err){if(current===generation)notice.textContent=err.message;}
+ }
+ async function remove(work,button){
+  if(busy||form.hidden||!window.confirm('“'+work.title+'” 영상을 삭제할까요? 홈페이지와 저장 공간에서 삭제되며 복구할 수 없습니다.'))return;
+  busy=true;refresh.disabled=true;
+  for(const b of list.querySelectorAll('button'))b.disabled=true;
+  button.textContent='삭제 중…';notice.textContent='영상을 삭제하고 있습니다.';
+  try{
+   const response=await fetch('/api/works',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:work.id})});
+   const data=await response.json();
+   if(!response.ok||!data.ok)throw Error(data.error||'영상 삭제에 실패했습니다.');
+   busy=false;await load();if(!form.hidden)notice.textContent='“'+work.title+'” 영상이 삭제되었습니다.';
+  }catch(err){notice.textContent=err.message;button.textContent='삭제';}
+  finally{busy=false;refresh.disabled=false;for(const b of list.querySelectorAll('button'))b.disabled=false;}
+ }
+ new MutationObserver(()=>load()).observe(form,{attributes:true,attributeFilter:['hidden']});
+ form.addEventListener('reset',()=>load());
+ refresh.addEventListener('click',()=>load());
+ load();
+})();</script></body></html>
